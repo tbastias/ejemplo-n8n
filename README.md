@@ -9,7 +9,7 @@ docker volume create n8n_data
 docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n
 ```
 
-**Alternativa:** Levantar archivo `docker-compose.yml`
+**Alternativa recomendada:** Levantar archivo `docker-compose.yml`
 
 ```
 services:
@@ -29,6 +29,8 @@ services:
       - "11434:11434"
     volumes:
       - ollama_models:/root/.ollama
+    environment:
+      - OLLAMA_HOST=0.0.0.0:11434
 
 volumes:
   n8n_data:
@@ -65,4 +67,14 @@ Para descargar un modelo en específico ejecutar `docker exec -it n8n-example-ol
 
 5. Configurar Ollama para setear como Base URL el valor de `http://ollama:11434` y seleccionar el modelo que querramos. (En este caso `qwen3:8b`)
 
-6. 
+6. Añadir un componente de tipo **Http Request** al modelo y configurar para utilizar la API de YouTube.
+_Para conseguir o generar la api key dirigirse a https://console.cloud.google.com_
+
+7. Para este ejemplo configurar prompt del LLM para que busque información sobre un canal de YouTube en específico.
+
+8. Para realizar una prueba deberíamos compartir el ID del canal de YouTube del cual necesitemos información y el LLM debería responder con los datos principales.
+
+---
+
+### Fuente:
+https://www.youtube.com/watch?v=wd4voMPEOGg
